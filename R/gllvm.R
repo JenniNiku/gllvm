@@ -1825,6 +1825,7 @@ gllvm <- function(y = NULL, X = NULL, TR = NULL, data = NULL, formula = NULL, fa
       out$seed <- fitg$seed
       out$X.design <- fitg$X.design
       out$TMBfn = fitg$TMBfn
+      if(!is.null(fitg$Lambda.struc)) out$Lambda.struc <- fitg$Lambda.struc
       out$logL <- fitg$logL
       if (num.lv|num.lv.c > 0)
         out$lvs <- fitg$lvs
