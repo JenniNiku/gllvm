@@ -676,7 +676,7 @@ start_values_gllvm_TMB <- function(
 # to the nearest PD matrix, since factanal() cannot handle NAs itself.
 factanal_gllvm <- function(Y, k) {
   n <- nrow(Y)
-  if (!anyNA(Y)) {
+  if (!anyNA(Y) && nrow(Y) != ncol(Y)) {
     fa <- factanal(Y, factors = k, scores = "regression")
     return(list(loadings = as.matrix(fa$loadings), scores = as.matrix(fa$scores)))
   }
