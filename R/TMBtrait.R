@@ -2412,7 +2412,7 @@ trait.TMB <- function(
                 }
 
             Abs[[1]] <- Abs[[1]]%*%t(Abs[[1]])
-            Abs[[2]] <- cov2cor(Abs[[2]]%*%t(Abs[[2]]))
+            Abs[[2]] <- Abs[[2]]%*%t(Abs[[2]])
         }else if(Ab.struct %in% c("diagonalCL1", "CL1")){
           Ar.sds <- exp(Ab[1:(sum(blocksp*ncol(xb))+p-length(blocksp))])
           Ab <- Ab[-c(1:(sum(blocksp*ncol(xb))+p-length(blocksp)))]

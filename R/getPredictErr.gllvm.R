@@ -158,7 +158,7 @@ getPredictErr.gllvm = function(object, CMSEP = TRUE, cov = FALSE, ...)
           object$Ab <- matrix(diag(sdb$Ab+object$Ab[[1]]), ncol = p)
         }else if(object$col.eff$Ab.struct %in% c("MNdiagonal", "MNunstructured")){
           # ordering is p blocks of m
-          object$Ab <- matrix(diag(sdb$Ab + kronecker(cov2cor(object$Ab[[2]]), object$Ab[[1]])), ncol = p)
+          object$Ab <- matrix(diag(sdb$Ab + kronecker(object$Ab[[2]], object$Ab[[1]])), ncol = p)
         }else if(object$col.eff$Ab.struct %in% c("diagonalCL1", "CL1", "CL2")){
           # ordering is m blocks of size p
           object$Ab <- matrix(diag(sdb$Ab),ncol=p)+matrix(diag(object$Ab),byrow=TRUE,ncol=p)
@@ -202,6 +202,10 @@ getPredictErr.gllvm = function(object, CMSEP = TRUE, cov = FALSE, ...)
         object$A <- A
         
       }
+    }
+    if(!CMSEP && (object$col.eff$col.eff == "random" | !is.null(object$randomX)) && object$col.eff$Ab.struct %in% c("MNdiagonal", "MNunstructured")){
+      # variational variances of Br, diag(A^m) x diag(A^r)
+      object$Ab <- matrix(kronecker(diag(object$Ab[[2]]), diag(object$Ab[[1]])), ncol = p)
     }
   
   

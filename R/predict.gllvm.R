@@ -707,7 +707,7 @@ simulate_params_gllvm <- function(object, R, seed = 42, level = 1, n = NULL){
                        order(rep(seq_len(p), times = nrow(object$params$Br)))],
                      unstructured  = object$Ab[[1]],
                      MNdiagonal    = ,
-                     MNunstructured = kronecker(cov2cor(object$Ab[[2]]), object$Ab[[1]]),
+                     MNunstructured = kronecker(object$Ab[[2]], object$Ab[[1]]),
                      object$Ab  # diagonalCL1 / CL1 / CL2
         )
         Vr[row.names(Vr) == "Br", colnames(Vr) == "Br"] <-
