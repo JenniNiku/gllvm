@@ -137,6 +137,29 @@ void rank1inv(matrix<Type> &covMatI, const matrix<Type> matI, Type &logdet, cons
   }
 }
 
+// rank1inv as a TMB atomic (REGISTER_ATOMIC): taped once, one operation on the main tape; TMB derives the derivatives
+// x = (rho, vec(matI)); returns (vec(covMatI), logdet)
+template<class Type>
+vector<Type> rank1invAtomic(vector<Type> x){
+  int m = sqrt(x.size() - 1.0);
+  matrix<Type> covMatI; Type logdet = 0;
+  rank1inv(covMatI, asMatrix(vector<Type>(x.tail(m*m)), m, m), logdet, x(0));
+  vector<Type> y(m*m + 1);
+  y << covMatI.vec(), logdet;
+  return y;
+}
+REGISTER_ATOMIC(rank1invAtomic)
+// same signature as rank1inv
+template<class Type>
+void rank1inv_atomic(matrix<Type> &covMatI, const matrix<Type> matI, Type &logdet, const Type rho){
+  int m = matI.cols();
+  vector<Type> x(m*m + 1);
+  x << rho, matrix<Type>(matI).vec();
+  vector<Type> y = rank1invAtomic(x);
+  covMatI = asMatrix(vector<Type>(y.head(m*m)), m, m);
+  logdet += y(m*m);
+}
+
 //approximately inverts a matrix of form C*rho+(1-rho)I using nearest neighbours
 //construct the sparse (approximate) inverse of upper triangular factor of the covariance matrix
 //constructing upper triangular instead of lower for efficient memory allocation

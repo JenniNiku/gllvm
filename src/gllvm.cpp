@@ -837,7 +837,7 @@ Type objective_function<Type>::operator() ()
             for(int cb=0; cb<(colMatBlocksI.size()-1); cb++){
               matrix<Type> colCorMatI(colMatBlocksI(cb+1).cols(),colMatBlocksI(cb+1).cols());
               colCorMatI.setZero();
-              gllvmutils::rank1inv(colCorMatI, colMatBlocksI(cb+1), logdetColCorMat, rhoSP(0));
+              gllvmutils::rank1inv_atomic(colCorMatI, colMatBlocksI(cb+1), logdetColCorMat, rhoSP(0));
               nll -= -0.5*(Br.middleCols(sp, colMatBlocksI(cb+1).cols())*colCorMatI*Br.middleCols(sp, colMatBlocksI(cb+1).cols()).transpose()*SprI).trace();
               
               for(int j=0; j<(colMatBlocksI(cb+1).cols()); j++){
@@ -998,7 +998,7 @@ Type objective_function<Type>::operator() ()
               if(nncolMat.rows()<p){
                 //not sparse
                 matrix<Type>colCorMatI(colMatBlocksI(cb+1).cols(),colMatBlocksI(cb+1).cols());
-                gllvmutils::rank1inv(colCorMatI, colMatBlocksI(cb+1), logdetColCorMat, rhoSP(0));
+                gllvmutils::rank1inv_atomic(colCorMatI, colMatBlocksI(cb+1), logdetColCorMat, rhoSP(0));
                 nll -= -0.5*(((SArmC.transpose()*colCorMatI*SArmC).trace()+(SArmCD.array().pow(2)*colCorMatI.diagonal().array()).sum())*(SprI*SArmR).trace()+(Br.middleCols(sp, blocksize)*colCorMatI*Br.middleCols(sp, blocksize).transpose()*SprI).trace());
               }else{
                 //NN sparse approximation
@@ -1108,7 +1108,7 @@ Type objective_function<Type>::operator() ()
               if(nncolMat.rows()<p){
                 //not sparse
                 matrix<Type> colCorMatI(colMatBlocksI(cb+1).cols(), colMatBlocksI(cb+1).cols());
-                gllvmutils::rank1inv(colCorMatI, colMatBlocksI(cb+1), logdetColCorMat, rhoSP(0));
+                gllvmutils::rank1inv_atomic(colCorMatI, colMatBlocksI(cb+1), logdetColCorMat, rhoSP(0));
                 nll -= -0.5*((colCorMatI*SArmP).trace()*(SprI*SArmR).trace()+(Br.middleCols(sp, blocksize)*colCorMatI*Br.middleCols(sp, blocksize).transpose()*SprI).trace());
               }else{
                 //NN sparse approximation
@@ -1172,7 +1172,7 @@ Type objective_function<Type>::operator() ()
           vector<Eigen::SparseMatrix<Type>> colCorMatUIs(ncov);
           
           if((rhoSP.size()) == 1){
-            gllvmutils::rank1inv(colCorMatI, colMatBlocksI(cb+1), logdetColCorMat, rhoSP(0));
+            gllvmutils::rank1inv_atomic(colCorMatI, colMatBlocksI(cb+1), logdetColCorMat, rhoSP(0));
             if(nncolMat.rows()<p){
               nll -= -0.5*(Br.middleCols(sp, blocksize)*colCorMatI*Br.middleCols(sp, blocksize).transpose()*SprI).trace();
             }else if(nncolMat.rows()==p){
@@ -1362,7 +1362,7 @@ Type objective_function<Type>::operator() ()
             if((rhoSP.size()==1)){
               matrix<Type> colCorMatI(blocksize, blocksize);
               if(nncolMat.rows()<p){
-                gllvmutils::rank1inv(colCorMatI, colMatBlocksI(cb+1), logdetColCorMat, rhoSP(0));
+                gllvmutils::rank1inv_atomic(colCorMatI, colMatBlocksI(cb+1), logdetColCorMat, rhoSP(0));
                 nll -= -0.5*(Br.middleCols(sp, blocksize)*colCorMatI*Br.middleCols(sp, blocksize).transpose()*SprI).trace();
                 
                 //write trace separately so we don't need to compute the whole product
@@ -1469,7 +1469,7 @@ Type objective_function<Type>::operator() ()
             if((rhoSP.size()==1)){
               matrix<Type> colCorMatI(blocksize, blocksize);
               if(nncolMat.rows()<p){
-                gllvmutils::rank1inv(colCorMatI, colMatBlocksI(cb+1), logdetColCorMat, rhoSP(0));
+                gllvmutils::rank1inv_atomic(colCorMatI, colMatBlocksI(cb+1), logdetColCorMat, rhoSP(0));
                 nll -= -0.5*(Br.middleCols(sp, blocksize)*colCorMatI*Br.middleCols(sp, blocksize).transpose()*SprI).trace();
               }else if(nncolMat.cols()==p){
                 Eigen::SparseMatrix<Type> colCorMatUI(blocksize, blocksize);
@@ -1618,7 +1618,7 @@ Type objective_function<Type>::operator() ()
             if((rhoSP.size()==1)){
               if(nncolMat.rows()<p){
                 matrix<Type> colCorMatI(blocksize, blocksize);
-                gllvmutils::rank1inv(colCorMatI, colMatBlocksI(cb+1), logdetColCorMat, rhoSP(0));
+                gllvmutils::rank1inv_atomic(colCorMatI, colMatBlocksI(cb+1), logdetColCorMat, rhoSP(0));
                 nll -= -0.5*(Br.middleCols(sp, blocksize)*colCorMatI*Br.middleCols(sp, blocksize).transpose()*SprI).trace();
                 
                 //write trace separately so we don't need to compute the whole product
@@ -1783,7 +1783,7 @@ Type objective_function<Type>::operator() ()
             if((rhoSP.size()==1)){
               if(nncolMat.rows()<p){
                 matrix<Type> colCorMatI(colMatBlocksI(cb+1).cols(), colMatBlocksI(cb+1).cols());
-                gllvmutils::rank1inv(colCorMatI, colMatBlocksI(cb+1), logdetColCorMat, rhoSP(0));
+                gllvmutils::rank1inv_atomic(colCorMatI, colMatBlocksI(cb+1), logdetColCorMat, rhoSP(0));
                 nll -= -0.5*(Br.middleCols(sp, blocksize)*colCorMatI*Br.middleCols(sp, blocksize).transpose()*SprI).trace();
                 
                 //write trace separately so we don't need to compute the whole product
@@ -1899,7 +1899,7 @@ Type objective_function<Type>::operator() ()
               if(nncolMat.rows()<p){
                 matrix<Type>SprMNI(blocksize*ncov, blocksize*ncov); // inverse of covariane
                 matrix<Type> colCorMatI(blocksize, blocksize);
-                gllvmutils::rank1inv(colCorMatI, colMatBlocksI(cb+1), logdetColCorMat, rhoSP(0));
+                gllvmutils::rank1inv_atomic(colCorMatI, colMatBlocksI(cb+1), logdetColCorMat, rhoSP(0));
                 SprMNI = tmbutils::kronecker(colCorMatI,SprI);
                 nll -= -0.5*((SprMNI*SArmb).trace()+(Br.middleCols(sp, blocksize)*colCorMatI*Br.middleCols(sp, blocksize).transpose()*SprI).trace());
               }else if(nncolMat.rows()==p){
@@ -1971,7 +1971,7 @@ Type objective_function<Type>::operator() ()
             if((rhoSP.size()==1)){
               if(nncolMat.rows()<p){
                 matrix<Type> colCorMatI(blocksize, blocksize);
-                gllvmutils::rank1inv(colCorMatI, colMatBlocksI(cb+1), logdetColCorMat, rhoSP(0));
+                gllvmutils::rank1inv_atomic(colCorMatI, colMatBlocksI(cb+1), logdetColCorMat, rhoSP(0));
                 matrix <Type> SprMNI = tmbutils::kronecker(colCorMatI,SprI);
                 nll -= -0.5*((SprMNI*SArm).trace()+(Br.middleCols(sp, blocksize)*colCorMatI*Br.middleCols(sp, blocksize).transpose()*SprI).trace());
               }else if(nncolMat.rows()==p){
@@ -4858,7 +4858,7 @@ Type objective_function<Type>::operator() ()
           for(int cb=1; cb<colMatBlocksI.size(); cb++){
             //efficiently update inverse and determinant using rank 1 updates
             matrix<Type> colCorMatI(colMatBlocksI(cb).cols(), colMatBlocksI(cb).cols());
-            gllvmutils::rank1inv(colCorMatI, colMatBlocksI(cb), logdetColCorMat, rhoSP(0));
+            gllvmutils::rank1inv_atomic(colCorMatI, colMatBlocksI(cb), logdetColCorMat, rhoSP(0));
             //formulate MVNORM manually because we have all the components
             nll += 0.5*(Br.middleCols(sp, colCorMatI.cols())*colCorMatI*Br.middleCols(sp, colCorMatI.cols()).transpose()*SprI).trace();
             sp += colCorMatI.cols();
