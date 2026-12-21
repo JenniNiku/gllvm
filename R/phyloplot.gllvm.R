@@ -140,7 +140,7 @@ phyloplot.gllvm <- function(object, tree = NULL, comm.eff = TRUE, row.eff = FALS
     sds <- c(sds, object$sd$params$row.params.fixed)
   }
   
-  CIs <- data.frame(cbind(LI=coefs+sds*qnorm(1-level), UI=coefs+sds*qnorm(level)))
+  CIs <- data.frame(cbind(LI=coefs+sds*qnorm((1-level)/2), UI=coefs+sds*qnorm(1-(1-level)/2)))
   
   if(is.list(which.Xcoef) && !is.null(which.Xcoef[[2]])) {
     if(any(!which.Xcoef[[1]]%in%names(coefs))){
