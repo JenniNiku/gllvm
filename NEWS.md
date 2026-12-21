@@ -13,6 +13,9 @@ Version 2.0.17
 * LogLik ignored common dispersion parameters for ZINB/ZNIB, causing inflated parameter counts
 * Fixed a crash in trait models with multiple independent random row effects due to a single term in formula
 * Fixed a bug that caused species' random effect variances to be displayed as standard deviations in summary
+* Fixed inflated prediction errors of species random effects in `getPredictErr()` and `predict()` with `Ab.struct = "MNdiagonal"` or `"MNunstructured"`
+* `getPredictErr(..., CMSEP = FALSE)` no longer fails with `Ab.struct = "MNdiagonal"` or `"MNunstructured"`
+* `phyloplot()` displayed 90% instead of 95% confidence intervals for community mean responses with `level = 0.95`
 
 
 Version 2.0.16
