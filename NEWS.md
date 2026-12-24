@@ -16,6 +16,7 @@ Version 2.0.17
 * Fixed inflated prediction errors of species random effects in `getPredictErr()` and `predict()` with `Ab.struct = "MNdiagonal"` or `"MNunstructured"`
 * `getPredictErr(..., CMSEP = FALSE)` no longer fails with `Ab.struct = "MNdiagonal"` or `"MNunstructured"`
 * `phyloplot()` displayed 90% instead of 95% confidence intervals for community mean responses with `level = 0.95`
+* Fixed Dunn-Smyth residuals for Tweedie (#267)
 
 
 Version 2.0.16

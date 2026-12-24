@@ -191,10 +191,7 @@ residuals.gllvm <- function(object, ...) {
   }
   if (any(object$family == "exponential")) {
     p_f = sum(object$family == "exponential")
-    b <- pexp(as.vector(y[,object$family == "exponential"]), rate = 1/as.vector(mu[,object$family == "exponential"]))
-    a <- pmin(b, pexp(as.vector(y[,object$family == "exponential"]), rate = 1/as.vector(mu[,object$family == "exponential"])))
-    
-    u = a+(b-a)*runif(n*p_f)
+    u <- pexp(as.vector(y[,object$family == "exponential"]), rate = 1/as.vector(mu[,object$family == "exponential"]))
     
     if(any(u==1, na.rm = TRUE)&&replace)u[u==1] <- 1-1e-16
     if(any(u==0, na.rm = TRUE)&&replace)u[u==0] <- 1e-16
@@ -283,12 +280,8 @@ residuals.gllvm <- function(object, ...) {
   if (any(object$family == "tweedie")) {
     p_f = sum(object$family == "tweedie")
     phis <- object$params$phi[object$family == "tweedie"] + 1e-05
-    b <- fishMod::pTweedie(as.vector(y[,object$family == "tweedie"]), mu = as.vector(mu[,object$family == "tweedie"]), phi = rep(phis, each = n), p = object$Power)
-    a <- pmin(b, fishMod::pTweedie(as.vector(y[,object$family == "tweedie"]) - 1, mu = as.vector(mu[,object$family == "tweedie"]), phi = rep(phis, each = n), p = object$Power));
-    
-    anew =  ifelse((as.vector(y[,object$family == "tweedie"]) - 1)<0, 0, a)
-    
-    u = anew+(b-anew)*runif(n*p_f)
+    u <- fishMod::pTweedie(as.vector(y[,object$family == "tweedie"]), mu = as.vector(mu[,object$family == "tweedie"]), phi = rep(phis, each = n), p = object$Power)
+    u <- ifelse(as.vector(y[,object$family == "tweedie"]) == 0, u*runif(n*p_f), u)
     
     if(any(u==1, na.rm = TRUE)&&replace)u[u==1] <- 1-1e-16
     if(any(u==0, na.rm = TRUE)&&replace)u[u==0] <- 1e-16
