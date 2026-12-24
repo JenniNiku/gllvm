@@ -107,10 +107,7 @@ residuals.gllvm <- function(object, ...) {
   if (any(object$family == "gaussian")) {
     p_f = sum(object$family == "gaussian")
     phis <- object$params$phi[object$family == "gaussian"]
-    b <- pnorm(as.vector(y[,object$family == "gaussian"]), as.vector(mu[,object$family == "gaussian"]), sd = rep(phis, each = n))
-    a <- pmin(b, pnorm(as.vector(y[,object$family == "gaussian"]), as.vector(mu[,object$family == "gaussian"]), sd = rep(phis, each = n)))
-    
-    u = a+(b-a)*runif(n*p_f)
+    u <- pnorm(as.vector(y[,object$family == "gaussian"]), as.vector(mu[,object$family == "gaussian"]), sd = rep(phis, each = n))
     
     if(any(u==1, na.rm = TRUE)&&replace)u[u==1] <- 1-1e-16
     if(any(u==0, na.rm = TRUE)&&replace)u[u==0] <- 1e-16
@@ -119,10 +116,7 @@ residuals.gllvm <- function(object, ...) {
   if (any(object$family == "gamma")) {
     p_f = sum(object$family == "gamma")
     phis <- object$params$phi[object$family == "gamma"] # - 1
-    b <- pgamma(as.vector(y[,object$family == "gamma"]), shape = rep(phis, each = n), scale = as.vector(mu[,object$family == "gamma"])/rep(phis, each = n))
-    a <- pmin(b, pgamma(as.vector(y[,object$family == "gamma"]), shape = rep(phis, each = n), scale = as.vector(mu[,object$family == "gamma"])/rep(phis, each = n)))
-    
-    u = a+(b-a)*runif(n*p_f)
+    u <- pgamma(as.vector(y[,object$family == "gamma"]), shape = rep(phis, each = n), scale = as.vector(mu[,object$family == "gamma"])/rep(phis, each = n))
     
     if(any(u==1, na.rm = TRUE)&&replace)u[u==1] <- 1-1e-16
     if(any(u==0, na.rm = TRUE)&&replace)u[u==0] <- 1e-16
@@ -130,10 +124,7 @@ residuals.gllvm <- function(object, ...) {
   }
   if (any(object$family == "beta")) {
     p_f = sum(object$family == "beta")
-    b <- pbeta(as.vector(y[,object$family == "beta"]), shape1 = rep(object$params$phi[object$family == "beta"], each = n)*as.vector(mu[,object$family == "beta"]), shape2 = rep(object$params$phi[object$family == "beta"], each = n)*(1-as.vector(mu[,object$family == "beta"])))
-    a <- pmin(b, pbeta(as.vector(y[,object$family == "beta"]), shape1 = rep(object$params$phi[object$family == "beta"], each = n)*as.vector(mu[,object$family == "beta"]), shape2 = rep(object$params$phi[object$family == "beta"], each = n)*(1-as.vector(mu[,object$family == "beta"]))))
-    
-    u = a+(b-a)*runif(n*p_f)
+    u <- pbeta(as.vector(y[,object$family == "beta"]), shape1 = rep(object$params$phi[object$family == "beta"], each = n)*as.vector(mu[,object$family == "beta"]), shape2 = rep(object$params$phi[object$family == "beta"], each = n)*(1-as.vector(mu[,object$family == "beta"])))
     
     if(any(u==1, na.rm = TRUE)&&replace)u[u==1] <- 1-1e-16
     if(any(u==0, na.rm = TRUE)&&replace)u[u==0] <- 1e-16
