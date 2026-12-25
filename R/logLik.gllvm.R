@@ -87,6 +87,8 @@ logLik.gllvm <- function(object, ...)
     attributes(logL)$df <- attributes(logL)$df + length(unique(object$disp.group)) - ncol(object$y)
     if(!is.null(object$params$ZINB.phi)) attributes(logL)$df <- attributes(logL)$df + length(unique(object$disp.group)) - ncol(object$y)
   }
+  # estimated Tweedie power is not in object$params
+  if("ePower" %in% names(object$TMBfn$par)) attributes(logL)$df <- attributes(logL)$df + 1
   attributes(logL)$nobs <- sum(!is.na(object$y))
   }
   class(logL) <- "logLik"
