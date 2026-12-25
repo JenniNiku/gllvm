@@ -25,7 +25,7 @@ AICc.gllvm <- function(object, ...){
       nos <- na.omit(vals[3L, ])
       if (length(nos) && any(nos != nos[1L])) 
         warning("models are not all fitted to the same number of observations")
-    val <- data.frame(df = val$df, AICc = -2 * val$ll + val$df*2+2*val$df*(val$df+1)/(vals[3L,])-val$df-1)
+    val <- data.frame(df = val$df, AICc = -2 * val$ll + val$df*2+2*val$df*(val$df+1)/(vals[3L,]-val$df-1))
       Call <- match.call()
       row.names(val) <- as.character(Call[-1L])
       val
