@@ -17,6 +17,9 @@ Version 2.0.17
 * `getPredictErr(..., CMSEP = FALSE)` no longer fails with `Ab.struct = "MNdiagonal"` or `"MNunstructured"`
 * `phyloplot()` displayed 90% instead of 95% confidence intervals for community mean responses with `level = 0.95`
 * Fixed Dunn-Smyth residuals for Tweedie (#267)
+* `Power = NULL` was ignored in trait models, so that the Tweedie power parameter was fixed at 1.1 instead of estimated (#268)
+* `logLik()` did not count the Tweedie power parameter when it was estimated, so that AIC, AICc and BIC were too small (#269)
+* `AICc()` returned incorrect values when called with multiple models
 
 
 Version 2.0.16
