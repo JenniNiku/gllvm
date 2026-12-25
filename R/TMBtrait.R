@@ -458,8 +458,7 @@ trait.TMB <- function(
     
     if(is.null(res$Power) && any(family == "tweedie"))res$Power=1.1
     if(any(family=="tweedie")){
-      Power = res$Power
-      ePower = log((Power-1)/(1-(Power-1)))
+      ePower = log((res$Power-1)/(1-(res$Power-1)))
       if(ePower==0)ePower=ePower-0.01
     }else{
       ePower = 0
